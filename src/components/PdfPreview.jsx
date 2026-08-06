@@ -2,11 +2,21 @@ import React, { useRef, useEffect } from 'react';
 
 export default function PdfPreview({ data }) {
     const lembarPersetujuanRef = useRef(null);
+    const containerRef = useRef(null);
 
     useEffect(() => {
-        if (lembarPersetujuanRef.current) {
-            lembarPersetujuanRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
+        const timer = setTimeout(() => {
+            if (containerRef.current && lembarPersetujuanRef.current) {
+                // 2. Gunakan scrollTo murni pada kotak container, bukan scrollIntoView
+                // Ini mencegah layar utama HP ikut tertarik ke bawah
+                containerRef.current.scrollTo({
+                    top: lembarPersetujuanRef.current.offsetTop - 16, // dikurangi 16px agar ada jarak sedikit di atas
+                    behavior: 'smooth'
+                });
+            }
+        }, 300);
+
+        return () => clearTimeout(timer);
     }, []);
 
     const formatTanggal = (tanggalString) => {
@@ -20,12 +30,18 @@ export default function PdfPreview({ data }) {
     const tanggalTampil = formatTanggal(data.tanggalPelaksanaan);
 
     return (
-        <div id="pdf-content" className="flex flex-col gap-10 items-center w-full pb-10">
-            <div className="flex flex-col gap-10 items-center w-full pb-10">
+        /* 1. PEMBUNGKUS LUAR (PDF Viewer): Memiliki tinggi tetap dan bisa di-scroll (horizontal & vertikal) */
+        <div
+            ref={containerRef}
+            className="relative w-full h-[550px] md:h-[800px] overflow-auto bg-gray-200 rounded-lg border-2 border-gray-300 p-4 shadow-inner"
+        >
+
+            {/* 2. AREA KONTEN PDF: Gunakan min-w-max agar tepi dokumen tidak terpotong saat diunduh html2canvas */}
+            <div id="pdf-content" className="flex flex-col gap-10 items-center w-full pb-10 mx-auto">
 
                 {/* ================= HALAMAN 1 & 2 DIGABUNG: IDENTITAS & PENJELASAN ================= */}
                 <div
-                    className="bg-white w-full max-w-2xl min-h-[842px] p-12 shadow-2xl rounded-sm text-sm text-gray-800 leading-relaxed text-justify">
+                    className="bg-white w-full max-w-2xl min-h-[842px] p-6 md:p-12 shadow-2xl rounded-sm text-sm text-gray-800 leading-relaxed text-justify">
 
                     {/* --- BAGIAN A: IDENTITAS --- */}
                     <h3 className="text-lg font-bold text-center mb-6">LAMPIRAN</h3>
@@ -41,7 +57,8 @@ export default function PdfPreview({ data }) {
                             <td className="w-32 align-top py-1">Judul Penelitian</td>
                             <td className="w-4 align-top">:</td>
                             <td className="text-justify font-semibold">Pengembangan Sistem Pengenalan Wajah Berbasis
-                                Vision Transformer dan One-Shot Learning yang Robust untuk Deployment pada Edge Device
+                                Vision Transformer dan One-Shot Learning yang Robust untuk Deployment pada Edge
+                                Device
                             </td>
                         </tr>
                         <tr>
@@ -73,27 +90,36 @@ export default function PdfPreview({ data }) {
                     <p className="mb-4">
                         Dengan hormat, saya yang bertanda tangan di bawah ini bermaksud memohon kesediaan
                         Bapak/Ibu/Saudara/i untuk berpartisipasi sebagai subjek dalam penelitian tesis dengan judul
-                        sebagaimana tercantum pada bagian A. Penelitian ini bertujuan menguji kinerja sistem pengenalan
-                        wajah berbasis Vision Transformer secara real-time pada perangkat edge (NVIDIA Jetson Nano 4GB)
+                        sebagaimana tercantum pada bagian A. Penelitian ini bertujuan menguji kinerja sistem
+                        pengenalan
+                        wajah berbasis Vision Transformer secara real-time pada perangkat edge (NVIDIA Jetson Nano
+                        4GB)
                         menggunakan kamera USB webcam.
                     </p>
                     <p className="mb-2">Partisipasi Bapak/Ibu/Saudara/i dalam penelitian ini meliputi:</p>
                     <ol className="list-decimal pl-5 mb-4 space-y-1">
-                        <li>Pengambilan satu citra wajah referensi (process enrollment) menggunakan kamera webcam.</li>
-                        <li>Beberapa kali percobaan verifikasi wajah secara real-time di depan kamera yang sama, dengan
+                        <li>Pengambilan satu citra wajah referensi (process enrollment) menggunakan kamera webcam.
+                        </li>
+                        <li>Beberapa kali percobaan verifikasi wajah secara real-time di depan kamera yang sama,
+                            dengan
                             sistem membandingkan citra wajah yang diambil terhadap galeri identitas terdaftar.
                         </li>
                     </ol>
                     <p className="mb-4">
-                        Data yang dikumpulkan berupa citra wajah dan skor kemiripan (similarity score) hasil komputasi
-                        model, yang digunakan semata-mata untuk keperluan analisis akademik pada tesis ini. Partisipasi
+                        Data yang dikumpulkan berupa citra wajah dan skor kemiripan (similarity score) hasil
+                        komputasi
+                        model, yang digunakan semata-mata untuk keperluan analisis akademik pada tesis ini.
+                        Partisipasi
                         dalam penelitian ini tidak melibatkan risiko fisik apa pun.
                     </p>
-                    <p className="mb-2">Pertimbangan utama yang diperhatikan peneliti adalah kerahasiaan data biometrik
+                    <p className="mb-2">Pertimbangan utama yang diperhatikan peneliti adalah kerahasiaan data
+                        biometrik
                         Bapak/Ibu/Saudara/i, yang dijaga melalui langkah-langkah berikut:</p>
                     <ol className="list-decimal pl-5 mb-4 space-y-1">
-                        <li>Identitas subjek pada naskah tesis, gambar, tabel, maupun publikasi hasil penelitian dalam
-                            bentuk apa pun disamarkan menggunakan kode ("Subjek 1", "Subjek 2", dan seterusnya), tidak
+                        <li>Identitas subjek pada naskah tesis, gambar, tabel, maupun publikasi hasil penelitian
+                            dalam
+                            bentuk apa pun disamarkan menggunakan kode ("Subjek 1", "Subjek 2", dan seterusnya),
+                            tidak
                             menggunakan nama asli.
                         </li>
                         <li>Citra wajah yang diambil hanya digunakan untuk keperluan pengujian teknis (galeri
@@ -114,7 +140,7 @@ export default function PdfPreview({ data }) {
                 {/* ================= HALAMAN 3 (Sekarang menjadi Halaman 2): FORM PERSETUJUAN ================= */}
                 <div
                     ref={lembarPersetujuanRef}
-                    className="bg-white w-full max-w-2xl min-h-[842px] p-12 shadow-2xl rounded-sm"
+                    className="bg-white w-full max-w-2xl min-h-[842px] p-6 md:p-12 shadow-2xl rounded-sm"
                 >
                     <h3 className="text-xl font-bold text-center mb-8 text-gray-800 leading-relaxed">
                         LEMBAR PERSETUJUAN SETELAH PENJELASAN<br/>
@@ -158,10 +184,12 @@ export default function PdfPreview({ data }) {
                         <li>Partisipasi saya bersifat sukarela tanpa paksaan dari pihak mana pun.</li>
                         <li>Saya memahami bahwa data citra wajah dan skor verifikasi saya digunakan untuk keperluan
                             akademik
-                            penelitian tesis ini, dan identitas saya akan disamarkan (dianonimkan) pada laporan maupun
+                            penelitian tesis ini, dan identitas saya akan disamarkan (dianonimkan) pada laporan
+                            maupun
                             publikasi hasil penelitian.
                         </li>
-                        <li>Saya memahami bahwa saya dapat meminta penghapusan data saya kapan pun dengan menghubungi
+                        <li>Saya memahami bahwa saya dapat meminta penghapusan data saya kapan pun dengan
+                            menghubungi
                             peneliti.
                         </li>
                         <li>Saya memberikan persetujuan atas dasar penjelasan tersebut di atas, dan menyatakan tidak

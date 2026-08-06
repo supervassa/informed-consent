@@ -13,16 +13,16 @@ function App() {
 
     return (
         // Container utama dengan tinggi layar penuh
-        <div className="flex h-screen w-full bg-slate-100 font-sans">
-
-            {/* Sisi Kiri: Preview Dokumen (Gelap) */}
-            <div className="flex-1 p-8 bg-slate-700 overflow-y-auto flex justify-center items-start">
-                <PdfPreview data={formData} />
+        // Di dalam App.jsx
+        <div className="flex flex-col lg:flex-row gap-8 w-full min-h-screen p-4 md:p-8 bg-gray-100">
+            {/* Sisi Kiri / Atas: Form */}
+            <div className="w-full lg:w-1/2">
+                <FormInput data={formData} setFormData={setFormData} />
             </div>
 
-            {/* Sisi Kanan: Form Input (Terang) */}
-            <div className="flex-1 p-10 bg-white shadow-[-10px_0_15px_-3px_rgba(0,0,0,0.1)] z-10 overflow-y-auto">
-                <FormInput data={formData} setFormData={setFormData} />
+            {/* Sisi Kanan / Bawah: Preview PDF */}
+            <div className="w-full lg:w-1/2">
+                <PdfPreview data={formData} />
             </div>
         </div>
     );

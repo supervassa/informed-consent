@@ -3,12 +3,12 @@ import { getFirestore } from "firebase/firestore";
 import { getStorage } from "firebase/storage";
 
 const firebaseConfig = {
-    apiKey: "AIzaSyD7H0_cwJyDEEuXzPNUqFP4UJs6J4t274A",
-    authDomain: "crypto-dev-511b6.firebaseapp.com",
-    projectId: "crypto-dev-511b6",
-    storageBucket: "crypto-dev-511b6.firebasestorage.app",
-    messagingSenderId: "997202430585",
-    appId: "1:997202430585:web:b5ce7819e979dd4d29e2a8"
+    apiKey: "AIzaSyBHdnL4fDK_zeFeXSzmUWgOz6R2MUN8FHs",
+    authDomain: "informedconsent-71578.firebaseapp.com",
+    projectId: "informedconsent-71578",
+    storageBucket: "informedconsent-71578.firebasestorage.app",
+    messagingSenderId: "696348762080",
+    appId: "1:696348762080:web:1d2725303cf59666701585"
 };
 
 // Inisialisasi Firebase
