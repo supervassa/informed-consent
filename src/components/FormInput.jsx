@@ -21,17 +21,8 @@ import {
     pdf,
 } from '@react-pdf/renderer';
 
-// ---------------------------------------------------------------------------
-// Konstanta
-// ---------------------------------------------------------------------------
-
-// Matikan hyphenation (react-pdf, secara default, memotong kata panjang
-// dengan tanda hubung di akhir baris). Kita ingin wrap mengikuti batas kata
-// utuh saja, seperti Word — dipanggil sekali saat modul dimuat.
 Font.registerHyphenationCallback((word) => [word]);
 
-// Subjek penelitian yang sah beserta kode anonimnya untuk lampiran/publikasi.
-// Pencocokan pada resolveSubjectCode bersifat "contains" dan tidak case-sensitive.
 const SUBJECT_CODE_MAP = {
     bella: 'subjek1',
     ferdilla: 'subjek2',
@@ -46,10 +37,6 @@ const SUBJECT_CODE_MAP = {
 };
 
 const FALLBACK_PLACEHOLDER = '_______________________';
-
-// ---------------------------------------------------------------------------
-// Helper murni (tidak menyentuh DOM/Firestore)
-// ---------------------------------------------------------------------------
 
 function formatTanggal(tanggalString) {
     if (!tanggalString) {
